@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #4e0eff, #7b2ff7, #ffcc00, #ff7b00);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #fff;
+  flex-direction: column;
+  padding: 20px;
+}
+
+@keyframes gradientBG {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+.project-container {
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 10px; text-shadow: 0 0 10px rgba(0,0,0,0.5); }
+p { margin-bottom: 15px; font-size: 1rem; }
+ul { text-align: left; margin-bottom: 20px; }
+li { margin-bottom: 8px; }
+
+/* Board Styles */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.cell {
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.cell:hover {
+  transform: scale(1.1);
+  background: rgba(255,255,255,0.2);
+}
+
+.cell.x::before {
+  content: "X";
+  background: conic-gradient(#ffcc00, #ff7b00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cell.o::before {
+  content: "O";
+  background: conic-gradient(#7b2ff7, #4e0eff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#message { margin-bottom: 10px; font-size: 1.2rem; font-weight: bold; }
+
+#reset {
+  padding: 10px 25px;
+  border-radius: 25px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+#reset:hover { background: rgba(255,255,255,0.4); transform: scale(1.1); }
+
+/* Responsive */
+@media(max-width: 480px){
+  .board { grid-template-columns: repeat(3, 70px); grid-template-rows: repeat(3, 70px); gap: 8px; }
+  .cell { font-size: 2rem; }
+}
+#scoreboard {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+#scores span {
+  margin: 0 10px;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 20px;
+  transition: background 0.5s ease;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+}
+
+/* Keep gradient animation optional if you want */
